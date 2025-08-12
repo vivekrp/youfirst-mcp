@@ -1,0 +1,47 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "youfirst-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-03-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "mcp.youfirst.site", "custom_domain": true }],
+  "migrations": [
+    {
+      "new_sqlite_classes": ["YouFirstMCP"],
+      "tag": "v1"
+    },
+    {
+      "renamed_classes": [
+        {
+          "from": "MyMCP",
+          "to": "YouFirstMCP"
+        }
+      ],
+      "tag": "v2"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "YouFirstMCP",
+        "name": "MCP_OBJECT"
+      }
+    ]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "837608fc95fe4d3cbc14a7bd406d0db4"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "dev": {
+    "port": 8788
+  }
+}
